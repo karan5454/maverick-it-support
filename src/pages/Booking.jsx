@@ -79,7 +79,7 @@ function Booking() {
             src={googleFormUrl}
             title="Maverick IT Support Booking Form"
             width="100%"
-            height="1800"
+            height="1900"
             loading="lazy"
             frameBorder="0"
             marginHeight="0"
