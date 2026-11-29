@@ -159,6 +159,7 @@ useEffect(() => {
       <div className="pointer-events-none absolute inset-0">
         <motion.div
           className="absolute left-1/2 top-40 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[130px]"
+          style={{ willChange: "transform, opacity" }}
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.3, 0.6, 0.3],
@@ -172,6 +173,7 @@ useEffect(() => {
 
         <motion.div
           className="absolute -right-40 top-[45%] h-[350px] w-[350px] rounded-full bg-emerald-500/10 blur-[120px]"
+          style={{ willChange: "transform, opacity" }}
           animate={{
             x: [0, -40, 0],
             y: [0, 50, 0],
@@ -185,6 +187,7 @@ useEffect(() => {
 
         <motion.div
           className="absolute -left-40 bottom-20 h-[350px] w-[350px] rounded-full bg-blue-500/10 blur-[120px]"
+          style={{ willChange: "transform, opacity" }}
           animate={{
             x: [0, 40, 0],
             y: [0, -40, 0],
