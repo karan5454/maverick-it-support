@@ -347,37 +347,54 @@ useEffect(() => {
                     What's Included
                   </p>
 
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {service.features.map((feature, featureIndex) => (
-                      <motion.div
-                        key={feature}
-                        initial={{
-                          opacity: 0,
-                          x: 20,
-                        }}
-                        whileInView={{
-                          opacity: 1,
-                          x: 0,
-                        }}
-                        viewport={{
-                          once: true,
-                        }}
-                        transition={{
-                          duration: 0.4,
-                          delay:
-                            index * 0.1 + featureIndex * 0.06,
-                        }}
-                        className="flex items-start gap-3 text-sm text-gray-300"
-                      >
-                        <CheckCircle2
-                          size={18}
-                          className="mt-0.5 shrink-0 text-cyan-400"
-                        />
+                  
+<motion.div
+  className="grid gap-4 sm:grid-cols-2"
+  initial="hidden"
+  whileInView="visible"
+  viewport={{
+    once: true,
+    amount: 0.1,
+  }}
+  variants={{
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.07,
+        delayChildren: 0.05,
+      },
+    },
+  }}
+>
+  {service.features.map((feature) => (
+    <motion.div
+      key={feature}
+      variants={{
+        hidden: {
+          opacity: 0,
+          y: 10,
+        },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.35,
+            ease: "easeOut",
+          },
+        },
+      }}
+      className="flex items-start gap-3 text-sm text-gray-300"
+    >
+      <CheckCircle2
+        size={18}
+        className="mt-0.5 shrink-0 text-cyan-400"
+      />
 
-                        <span>{feature}</span>
-                      </motion.div>
-                    ))}
-                  </div>
+      <span>{feature}</span>
+    </motion.div>
+  ))}
+</motion.div>
+
                 </div>
               </div>
 
