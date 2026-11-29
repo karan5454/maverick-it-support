@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
-import { useEffect } from "react";
+import { useEffect,useRef } from "react";
 
 const services = [
   {
@@ -120,6 +120,13 @@ const platforms = [
 ];
 
 function Home() {
+  const videoRef = useRef(null);
+
+useEffect(() => {
+  if (videoRef.current) {
+    videoRef.current.playbackRate = 0.5;
+  }
+}, []);
   useEffect(() => {
   document.title =
     "Maverick IT Support | Interview Preparation & Career Support";
@@ -138,8 +145,30 @@ function Home() {
   meta.setAttribute("content", description);
 }, []);
   return (
-    <div className="relative min-h-screen overflow-hidden bg-black text-white">
-      <Navbar />
+    
+<div className="relative min-h-screen overflow-hidden bg-black text-white">
+
+  {/* Background Video */}
+  <video
+    ref={videoRef}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
+    className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-40"
+  >
+    <source
+      src="https://cdn.pixabay.com/video/2022/04/09/113368-697718069_large.mp4"
+      type="video/mp4"
+    />
+  </video>
+
+  {/* Dark Overlay */}
+  <div className="pointer-events-none absolute inset-0 z-0 bg-black/30"/>
+
+  <Navbar />
+
 
       {/* ================= BACKGROUND ================= */}
 

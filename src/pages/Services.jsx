@@ -1,9 +1,8 @@
 import { motion } from "motion/react";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-
 import Navbar from "../components/Navbar";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 const services = [
   {
@@ -106,6 +105,13 @@ const whyChooseUs = [
 ];
 
 function Services() {
+  const videoRef = useRef(null);
+
+useEffect(() => {
+  if (videoRef.current) {
+    videoRef.current.playbackRate = 0.5;
+  }
+}, []);
   useEffect(() => {
   document.title =
     "Services | Maverick IT Support | Interview Preparation";
@@ -124,8 +130,30 @@ function Services() {
   meta.setAttribute("content", description);
 }, []);
   return (
-    <div className="relative min-h-screen overflow-hidden bg-black text-white">
-      <Navbar />
+    
+<div className="relative min-h-screen overflow-hidden bg-black text-white">
+
+  {/* Background Video */}
+  <video
+    ref={videoRef}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
+    className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-40"
+  >
+    <source
+      src="https://cdn.pixabay.com/video/2026/10/08/381502_large.mp4"
+      type="video/mp4"
+    />
+  </video>
+
+  {/* Dark Overlay */}
+  <div className="pointer-events-none absolute inset-0 z-0 bg-black/20" />
+
+  <Navbar />
+
 
       {/* Background */}
       <div className="pointer-events-none absolute inset-0">
@@ -282,22 +310,32 @@ function Services() {
                     {service.description}
                   </p>
 
-                  <motion.div
-                    whileHover={{ x: 5 }}
-                    className="mt-7 inline-flex"
-                  >
-                    <Link
-                      to="/contact"
-                      className="group/link inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-black"
-                    >
-                      Get Started
+                  
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <motion.div whileHover={{ x: 5 }}>
+                      <Link
+                        to="/contact"
+                        className="group/link inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-black transition hover:bg-cyan-300"
+                      >
+                        Get Started
+                        <ArrowRight
+                          size={18}
+                          className="transition-transform group-hover/link:translate-x-1"
+                        />
+                      </Link>
+                    </motion.div>
 
-                      <ArrowRight
-                        size={18}
-                        className="transition-transform group-hover/link:translate-x-1"
-                      />
-                    </Link>
-                  </motion.div>
+                    <motion.div whileHover={{ x: 5 }}>
+                      <Link
+                        to="/booking"
+                        className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-5 py-3 font-semibold text-cyan-300 transition hover:bg-cyan-400/20"
+                      >
+                        Book Now
+                        <ArrowRight size={18} />
+                      </Link>
+                    </motion.div>
+                  </div>
+
                 </div>
 
                 {/* Right */}

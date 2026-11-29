@@ -34,7 +34,7 @@ function Footer() {
 
           {/* Instagram */}
           <motion.a
-            href="https://www.instagram.com/maverickit_support?stkn=d29xMzNjbzEwMWli"
+            href="https://t.me/Mavric_IT"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.15, y: -3 }}

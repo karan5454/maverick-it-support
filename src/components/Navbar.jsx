@@ -7,6 +7,7 @@ import logo from "../assets/maverick-logo.jpg";
 const navItems = [
   { name: "Home", path: "/" },
   { name: "Services", path: "/services" },
+  { name: "Booking", path: "/booking" },
   { name: "Contact", path: "/contact" },
 ];
 

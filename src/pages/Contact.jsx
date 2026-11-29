@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
-import { ArrowUpRight, Mail, MessageCircle, Send } from "lucide-react";
-
+import { ArrowUpRight, Mail, MessageCircle,CalendarCheck,ArrowRight, Send } from "lucide-react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useEffect } from "react";
@@ -24,8 +24,29 @@ function Contact() {
   meta.setAttribute("content", description);
 }, []);
   return (
-    <div className="relative min-h-screen overflow-hidden bg-black text-white">
-      <Navbar />
+    
+<div className="relative min-h-screen overflow-hidden bg-black text-white">
+
+  {/* Background Video */}
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
+    className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-40"
+  >
+    <source
+      src="https://cdn.pixabay.com/video/2022/01/03/103287-662114605_large.mp4"
+      type="video/mp4"
+    />
+  </video>
+
+  {/* Dark Overlay */}
+  <div className="pointer-events-none absolute inset-0 z-0 bg-black/20" />
+
+  <Navbar />
+
 
       {/* Background Glow */}
       <div className="pointer-events-none absolute inset-0">
@@ -144,63 +165,38 @@ function Contact() {
             </div>
           </motion.a>
 
-          {/* Instagram */}
-          <motion.a
-            href="https://www.instagram.com/maverickit_support?stkn=d29xMzNjbzEwMWli"
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ delay: 0.12, duration: 0.7 }}
-            whileHover={{ y: -8 }}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 text-center backdrop-blur-md transition-all duration-300 hover:border-pink-400/40 hover:bg-pink-400/[0.05]"
-          >
-            <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-pink-400/10 blur-3xl opacity-0 transition-opacity group-hover:opacity-100" />
-
-            {/* Instagram Logo */}
-            <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-pink-400/30 bg-pink-400/10 shadow-[0_0_30px_rgba(236,72,153,0.15)] transition-transform duration-300 group-hover:scale-110">
-              <svg
-                viewBox="0 0 24 24"
-                className="h-9 w-9"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
+           {/* Book Now */}
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: 0.3, duration: 0.7 }}
+                whileHover={{ y: -8 }}
+                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 text-center backdrop-blur-md transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-400/[0.05]"
               >
-                <rect
-                  x="3"
-                  y="3"
-                  width="18"
-                  height="18"
-                  rx="5"
-                />
-                <circle cx="12" cy="12" r="4" />
-                <circle
-                  cx="17.5"
-                  cy="6.5"
-                  r="1"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
-            </div>
+                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl opacity-0 transition-opacity group-hover:opacity-100" />
 
-            <h2 className="text-xl font-bold">
-              Instagram
-            </h2>
+                <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-400/10 text-cyan-300 shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-transform duration-300 group-hover:scale-110">
+                  <CalendarCheck size={32} />
+                </div>
 
-            <p className="mt-2 text-sm text-gray-400">
-              Follow us on Instagram
-            </p>
+                <h2 className="text-xl font-bold">
+                  Book Your Slot
+                </h2>
 
-            <div className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-pink-300">
-              @maverickit_support
-              <ArrowUpRight
-                size={16}
-                className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
-            </div>
-          </motion.a>
+                <p className="mt-2 text-sm text-gray-400">
+                  Schedule your IT support session with Maverick.
+                </p>
+
+                <Link
+                  to="/booking"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-black transition hover:bg-cyan-300"
+                >
+                  Book Now
+                  <ArrowRight size={16} />
+                </Link>
+              </motion.div>
+
 
           {/* Quick Contact */}
           <motion.div
@@ -230,6 +226,7 @@ function Contact() {
               @Mavericksupport1
             </div>
           </motion.div>
+
 
         </div>
       </section>
