@@ -60,7 +60,7 @@ function Booking() {
           >
             Book Your
             <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-emerald-400 bg-clip-text text-transparent">
-              Session.
+              Slot.
             </span>
           </motion.h1>
 
