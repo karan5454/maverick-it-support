@@ -20,6 +20,7 @@ function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
+      style={{ willChange: "transform, opacity" }}
       className="fixed left-0 right-0 top-0 z-50 px-4 py-4 md:px-8"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-white/10 bg-black/60 px-5 py-3 shadow-2xl backdrop-blur-xl">
@@ -29,6 +30,7 @@ function Navbar() {
           to="/"
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-3"
+          style={{ willChange: "transform, opacity" }}
         >
           <motion.div
             whileHover={{ rotate: 5, scale: 1.08 }}
@@ -37,6 +39,7 @@ function Navbar() {
           >
             <img
               src={logo}
+              style={{ willChange: "transform, opacity, filter" }}
               alt="Maverick IT Support"
               className="h-full w-full object-cover"
             />

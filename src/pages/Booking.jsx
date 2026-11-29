@@ -80,6 +80,7 @@ function Booking() {
             title="Maverick IT Support Booking Form"
             width="100%"
             height="3216"
+            loading="lazy"
             frameBorder="0"
             marginHeight="0"
             marginWidth="0"

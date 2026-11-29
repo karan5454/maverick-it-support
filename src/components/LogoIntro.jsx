@@ -16,6 +16,7 @@ function LogoIntro({ onComplete }) {
       {/* Background Glow */}
       <motion.div
         className="absolute h-[420px] w-[420px] rounded-full bg-cyan-500/10 blur-[100px]"
+        style={{ willChange: "transform, opacity" }}
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1.2, opacity: 1 }}
         transition={{ duration: 1.5 }}
@@ -24,6 +25,7 @@ function LogoIntro({ onComplete }) {
       {/* Rotating Ring */}
       <motion.div
         className="absolute h-[330px] w-[330px] rounded-full border border-cyan-400/30"
+        style={{ willChange: "transform, opacity" }}
         initial={{ scale: 0.5, rotate: 0, opacity: 0 }}
         animate={{ scale: 1, rotate: 360, opacity: 1 }}
         transition={{
